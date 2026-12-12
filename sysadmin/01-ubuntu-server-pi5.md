@@ -8,8 +8,7 @@ my workstation over SSH.
 
 ## What I did
 
-- I use Ubuntu Server. Ubuntu belongs to the Debian family (.deb packages,
-  managed with dpkg and APT). It's widely used in production.
+- I use Ubuntu Server.
 - Then I installed it on hardware, a Raspberry Pi 5 (8 GB): prepared the
   installation media on Windows 11, with the initial configuration set before
   the first boot: hostname, user account, network and SSH access.
