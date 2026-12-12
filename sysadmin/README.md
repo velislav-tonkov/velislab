@@ -12,7 +12,7 @@ Tasks and processes I run on my own Linux systems, step by step, with commands I
 
 | # | Entry | Page |
 |---|---|---|
-| 01 | Ubuntu Server on a Raspberry Pi 5 | [velislav.dev](https://velislav.dev/#session/pi5-ubuntu-server) |
+| 01 | [Ubuntu Server on a Raspberry Pi 5](01-ubuntu-server-pi5.md) | [velislav.dev](https://velislav.dev/#session/pi5-ubuntu-server) |
 
 
 Each entry is published on [velislav.dev](https://velislav.dev).
