@@ -2,19 +2,25 @@
 
 **Date:** 2026-03 · **Page:** [velislav.dev](https://velislav.dev/#session/pi5-ubuntu-server) · [← all entries](README.md)
 
-Set up my first Linux server. I prepared the Ubuntu Server installation on
-Windows 11, booted the Pi, logged in on the console and then connected from
-my workstation over SSH.
+My first Linux server: Ubuntu Server on a Raspberry Pi 5, reachable over SSH
+from my workstation.
+
+## Result
+
+- Ubuntu Server 24.04 LTS runs on the Pi and is reachable over SSH from my
+  workstation.
 
 ## What I did
 
-- I use Ubuntu Server.
-- Then I installed it on hardware, a Raspberry Pi 5 (8 GB): prepared the
-  installation media on Windows 11, with the initial configuration set before
-  the first boot: hostname, user account, network and SSH access.
-- Booted the Pi with a monitor and keyboard attached, logged in on the
-  console, ran my first commands, then connected from my workstation
-  (Windows 11, WezTerm) over SSH.
+1. Wrote Ubuntu Server (64-bit) to a microSD card with Raspberry Pi Imager on
+   my workstation (Windows 11 at the time).
+2. Set the first-boot settings in the Imager before writing: hostname, user
+   account, Wi-Fi and SSH access.
+3. Booted the Pi with a monitor and keyboard attached. On the first boot,
+   cloud-init applied the settings from step 2.
+4. Logged in on the console with the user account from step 2.
+5. Connected from my workstation over SSH and checked the installed system
+   with `cat /etc/os-release`.
 
 ## Terminal
 
@@ -33,16 +39,21 @@ ID_LIKE=debian
 
 ## Notes
 
-- My first installation of a Linux system, and my first login on a Linux server.
-- A Linux distribution is the kernel plus the distribution's own tools and
-  configuration. Ubuntu comes with cloud-init: on the first boot, it sets up
-  the system with the settings I prepared for the installation (in my case in
-  Raspberry Pi Imager).
-- With SSH, I can manage a server remotely.
+- My first installation of a Linux system, and my first login on a Linux
+  server.
+- SSH uses password login for now; key-based login comes next.
+- The files created at the first boot show a date before the Pi arrived: the
+  clock had no correct time until the first network time sync. More in a
+  separate entry (coming).
 
-## Result
+## Open
 
-- Ubuntu Server runs on hardware and is reachable over SSH from my workstation.
+- [ ] SSH: key-based login, then password login off
+- [ ] Link to the entry on the Pi's clock, once it exists
+
+## Sources
+
+- Free Linux Course: [skool.com/linux](https://www.skool.com/linux)
 
 ## Tags
 
