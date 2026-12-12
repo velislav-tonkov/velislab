@@ -13,10 +13,12 @@ improve them, so their content and format may change over time.
 
 ## Entries
 
-| # | Entry | Page |
+In the order the work was done.
+
+| Date | Entry | Page |
 |---|---|---|
-| 01 | [Ubuntu Server on a Raspberry Pi 5](01-ubuntu-server-pi5.md) | [velislav.dev](https://velislav.dev/#session/pi5-ubuntu-server) |
-| 02 | [My two systems](02-my-systems.md) | — |
-| 03 | [When was each system installed?](03-install-dates.md) | — |
+| 2026-03 | [Ubuntu Server on a Raspberry Pi 5](2026-03-ubuntu-server-pi5.md) | [velislav.dev](https://velislav.dev/#session/pi5-ubuntu-server) |
+| 2026-12-12 | [My two systems](2026-12-12-my-two-systems.md) | — |
+| 2026-12-12 | [When was each system installed?](2026-12-12-install-dates.md) | — |
 
 Entries with a page link are also published on [velislav.dev](https://velislav.dev).

@@ -1,16 +1,17 @@
-# 03 · When was each system installed?
+# When was each system installed?
 
 **Date:** 2026-12-12 · **Page:** not on the site yet · [← all entries](README.md)
 
 The installation date of each system, read from the log files the
-installation left behind.
+installation left behind. It works for the workstation; on the Pi, the
+dates can't be trusted.
 
 ## Result
 
 | System | Set up by | Log | Created |
 |---|---|---|---|
 | Workstation (Fedora) | Anaconda (Fedora installer) | `/var/log/anaconda` | 2026-10-21 |
-| Server (Ubuntu on the Pi) | cloud-init (first boot) | `/var/log/cloud-init.log` | 2026-09-09 |
+| Server (Ubuntu on the Pi) | cloud-init (first boot) | `/var/log/cloud-init.log` | not readable from timestamps (see Notes) |
 
 ## What I did
 
@@ -18,6 +19,19 @@ installation left behind.
   with `man -k filesystem`) describes `/var/log` as miscellaneous log files.
 - Found the setup logs: `anaconda` on Fedora, `cloud-init.log` on the Pi.
 - Read the creation time of each with `stat` (the `Birth` line).
+
+## Procedure
+
+To find when a Linux system was installed:
+
+1. Find out which tool installed or set up the system (the installer, or a
+   first-boot tool such as cloud-init). My own installation notes say which.
+2. Find that tool's log: `ls /var/log`. (`man hier`: `/var/log` holds log
+   files.)
+3. Read the log's creation time: `stat /var/log/<log>`, the `Birth` line.
+4. Check the date against what I know from the installation (my notes).
+   `Birth` is the date the file was created; `Modify` is not the
+   installation date.
 
 ## Commands
 
@@ -76,13 +90,20 @@ Modify: 2026-11-28 01:42:21 +0100
 ## Notes
 
 - `Birth` is set once, when a file is created; `Modify` changes each time it
-  is written. cloud-init still writes to its log after the first boot, so
-  only `Birth` shows the setup date.
+  is written.
+- On the workstation, all timestamps of `/var/log/anaconda` are from the same
+  evening: the installer wrote it once.
+- On the Pi, the files cloud-init created at the first boot show a date
+  before the Pi arrived: the clock had no correct time yet. So the Pi's
+  installation date can't be read from timestamps, and `2026-09-09` above is
+  not the first boot (`/var/log` also holds older, rotated cloud-init logs).
+  More in a separate entry on the Pi's clock (coming).
 
 ## Open
 
 - [ ] Screenshots of the outputs (`ls /var/log`, `man -k filesystem`, `stat`)
 - [ ] Link to my own installation documentation (Fedora, Pi)
+- [ ] Link to the entry on the Pi's clock, once it exists
 - [ ] Challenge the work, the entry and the documentation (review)
 
 ## Sources

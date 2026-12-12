@@ -1,4 +1,4 @@
-# 01 · Ubuntu Server on a Raspberry Pi 5
+# Ubuntu Server on a Raspberry Pi 5
 
 **Date:** 2026-03 · **Page:** [velislav.dev](https://velislav.dev/#session/pi5-ubuntu-server) · [← all entries](README.md)
 

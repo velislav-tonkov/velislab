@@ -1,4 +1,4 @@
-# 02 · My two systems
+# My two systems
 
 **Date:** 2026-12-12 · **Page:** not on the site yet · [← all entries](README.md)
 
@@ -44,7 +44,7 @@ sources.
 - `-k` itself: `man man` explains it under EXAMPLES: it searches the page
   names and short descriptions for a keyword.
 
-More on finding help and information on the system: entry 04 (coming).
+More on finding help and information on the system: a later entry (coming).
 
 ## What I did
 
