@@ -30,13 +30,13 @@ sources.
   control. So I tried `man hostnamectl`, and the page was there.
   `man -k hostname` shows it next to the related pages:
 
-```
+  ```
   $ man -k hostname
   hostname (1)          - show or set the system's host name
   hostname (5)          - Local hostname configuration file
   hostnamectl (1)       - Control the system hostname
   systemd-hostnamed (8) - Daemon to control system hostname from programs
-```
+  ```
 
 - `lsblk`: I knew it from ejecting my external drives.
   `man -k "block devices"` lists it as `lsblk (8) - list block devices`.
@@ -93,7 +93,7 @@ mmcblk0    29.7G disk
   on the Pi.
 - On the laptop, the system partition is encrypted (`crypt` in `lsblk`).
   `/boot/efi` and `/boot` are separate partitions and not encrypted.
-- On the Pi, nothing is encrypted (yet).
+- On the Pi, nothing is encrypted.
 
 ## Result
 
@@ -103,8 +103,6 @@ mmcblk0    29.7G disk
 ## Sources
 
 - `man hostnamectl`, `man lsblk`, `man man`
-- LPIC-1 objectives (v5.0): 102.1 Design hard disk layout · 104.3 Control
-  mounting and unmounting of filesystems · 109.2 Persistent network configuration
 
 ## Tags
 
