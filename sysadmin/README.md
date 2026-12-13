@@ -3,8 +3,8 @@
 Tasks and processes I run on my own Linux systems, step by step, with commands I used and the real output.
 
 I'm setting up my own standard for doing and documenting this work. Entries
-are not written once and left: I come back to them, challenge them and
-improve them, so their content and format may change over time.
+are not written once and left: I come back to them, inspect them and
+improve them where needed, so their content and format may change over time.
 
 ## Systems
 
