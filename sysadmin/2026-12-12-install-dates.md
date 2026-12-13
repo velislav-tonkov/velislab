@@ -126,7 +126,7 @@ $ ls /var/log
 - [ ] Screenshots of the outputs (`ls /var/log`, `man -k filesystem`, `stat`)
 - [ ] Link to my own installation documentation (Fedora, Pi)
 - [ ] Link to the entry on the Pi's clock, once it exists
-- [ ] Challenge the work, the entry and the documentation (review)
+- [ ] 2nd Inspection: process, details, claims and links 
 
 ## Sources
 
