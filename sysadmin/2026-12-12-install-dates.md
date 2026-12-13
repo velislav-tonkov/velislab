@@ -1,17 +1,18 @@
 # When was each system installed?
 
-**Date:** 2026-12-12 · **Page:** not on the site yet · [← all entries](README.md)
+**Date:** 2026-12-12 · **Page:** [velislav.dev](https://velislav.dev/#session/install-dates) · [← all entries](README.md)
 
-The installation date of each system, read from the log files the
-installation left behind. It works for the workstation; on the Pi, the
-dates can't be trusted.
+The installation date of each system, read from the log files the setup
+left behind. On my workstation, the installer's log gives the date. On my
+Pi, the files from the first boot carry dates that are too early, because
+the clock had no correct time yet; the date comes from my notes instead.
 
 ## Result
 
-| System | Set up by | Log | Created |
+| System | Installed / set up by | Log | Installation date |
 |---|---|---|---|
-| Workstation (Fedora) | Anaconda (Fedora installer) | `/var/log/anaconda` | 2026-10-21 |
-| Server (Ubuntu on the Pi) | cloud-init (first boot) | `/var/log/cloud-init.log` | not readable from timestamps (see Notes) |
+| Workstation (Fedora) | Anaconda (Fedora installer) | `/var/log/anaconda` | 2026-10-21 (the log's `Birth`) |
+| Server (Ubuntu on my Pi) | Raspberry Pi Imager (wrote the image), cloud-init (applied the settings at the first boot) | `/var/log/cloud-init.log` | not readable from timestamps (see Notes); 2026-03 from my notes |
 
 ## What I did
 
@@ -33,10 +34,16 @@ To find when a Linux system was installed:
    `Birth` is the date the file was created; `Modify` is not the
    installation date.
 
+This works only if the clock was correct when the system was set up, and
+the log is still the original file, not a newer one created by log
+rotation. On my Pi, the clock was wrong at the first boot, and older,
+rotated cloud-init logs exist (see Notes).
+
 ## Commands
 
 Everything I typed for this task, in order. The Pi (over SSH) and the
 workstation were open in separate terminal windows.
+Rows 17–18: checked again on 2026-12-13 for the Notes.
 
 | # | Command | On | What it showed |
 |---|---|---|---|
@@ -56,6 +63,8 @@ workstation were open in separate terminal windows.
 | 14 | `ls /var/log` | Fedora | `anaconda` |
 | 15 | `stat /var/log/anaconda` | Fedora | `Birth: 2026-10-21` |
 | 16 | `man stat` | Fedora | `Birth` = the time the file was created |
+| 17 | `stat /etc/ssh/ssh_host_ed25519_key.pub` | Pi (13.12) | `Birth: 2026-02-10`: a file cloud-init created at the first boot |
+| 18 | `ls /var/log` | Pi (13.12) | `cloud-init.log`, `cloud-init.log.1`, `cloud-init.log.2.gz` |
 
 Keys in the man pager:
 
@@ -87,17 +96,30 @@ Modify: 2026-11-28 01:42:21 +0100
  Birth: 2026-09-09 22:47:53 +0200
 ```
 
+Server · bash (checked again on 2026-12-13, output shortened)
+
+```
+$ stat /etc/ssh/ssh_host_ed25519_key.pub
+  File: /etc/ssh/ssh_host_ed25519_key.pub
+  ...
+ Birth: 2026-02-10 04:01:20.077999993 +0100
+
+$ ls /var/log
+... cloud-init-output.log  cloud-init.log  cloud-init.log.1  cloud-init.log.2.gz ...
+```
+
 ## Notes
 
 - `Birth` is set once, when a file is created; `Modify` changes each time it
   is written.
 - On the workstation, all timestamps of `/var/log/anaconda` are from the same
   evening: the installer wrote it once.
-- On the Pi, the files cloud-init created at the first boot show a date
-  before the Pi arrived: the clock had no correct time yet. So the Pi's
-  installation date can't be read from timestamps, and `2026-09-09` above is
-  not the first boot (`/var/log` also holds older, rotated cloud-init logs).
-  More in a separate entry on the Pi's clock (coming).
+- On my Pi, the SSH host key, which cloud-init created at the first boot,
+  shows `Birth: 2026-02-10`, almost a month before the Pi arrived (2026-03-09): the
+  clock had no correct time yet. So the Pi's installation date can't be read
+  from timestamps, and `2026-09-09` above is not the first boot: `/var/log`
+  also holds older, rotated cloud-init logs (`cloud-init.log.1`,
+  `cloud-init.log.2.gz`). More in a separate entry on the Pi's clock (coming).
 
 ## Open
 

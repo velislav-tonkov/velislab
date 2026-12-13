@@ -1,10 +1,12 @@
 # My two systems
 
-**Date:** 2026-12-12 · **Page:** not on the site yet · [← all entries](README.md)
+**Date:** 2026-12-12 · **Page:** [velislav.dev](https://velislav.dev/#session/my-two-systems) · [← all entries](README.md)
 
 The two Linux systems I work on: a laptop with Fedora as my daily system,
-and a Raspberry Pi 5 with Ubuntu Server as my server. I checked the basics
-on each system from the command line.
+and a Raspberry Pi 5 with Ubuntu Server as my server. I checked the lower
+layers of each system from the command line, the parts closest to the
+hardware that everything above depends on: storage, CPU architecture and
+kernel, and which OS each one runs.
 
 ## Systems
 
