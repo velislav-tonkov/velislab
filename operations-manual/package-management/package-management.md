@@ -1,8 +1,13 @@
 # Package management on Linux
 
-**Date created:** 2026-12-15 · **Last updated:** 2026-12-15
+**Date created:** 2026-12-15
+
+**Last updated:** 2026-12-15
+
 **Type:** Operations manual
-**Systems:** Ubuntu Server 24.04 LTS · Fedora Sway Atomic
+
+**Systems:** Ubuntu Server 24.04 LTS, Fedora Sway Atomic
+
 
 ## Contents
 1. [Description](#1-description)
@@ -19,7 +24,7 @@
 ## 1. Description
 Package management on Linux: refresh the package information, search for software, show information about it, install it, run it, verify it, remove it and its leftovers, and verify the removal.
 
-It covers: Ubuntu Server (`apt`) · Fedora Sway Atomic (`rpm-ostree`).
+It covers: Ubuntu Server (`apt`), Fedora Sway Atomic (`rpm-ostree`).
 
 ---
 

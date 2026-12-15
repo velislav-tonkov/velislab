@@ -1,8 +1,11 @@
 # From the first message to the closed case: how I handle an incident (Linux server)
 
-Type: process (how I work), not a record of a real incident · First version: 2026-12-14 · Last updated: 2026-12-14
+**Date created:** 2026-12-14
 
-When an incident comes in and colleagues ask me, as the server owner, for help, this is how I work:
+**Last updated:** 2026-12-15
+
+**Type:** Process (how I work), not a record of a real incident
+
 
 ## 1. Take the case
 
