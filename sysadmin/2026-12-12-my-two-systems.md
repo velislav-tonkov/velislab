@@ -61,8 +61,8 @@ Workstation · bash
 
 ```
 $ hostnamectl
-    Operating System: Fedora Linux 44.20261021.1 (Sway Atomic)
-              Kernel: Linux 7.2.11-200.fc44.x86_64
+    Operating System: Fedora Linux 44.<build> (Sway Atomic)
+              Kernel: Linux <version>
         Architecture: x86-64
 
 $ lsblk
@@ -79,7 +79,7 @@ Server · bash
 ```
 $ hostnamectl
     Operating System: Ubuntu 24.04.4 LTS
-              Kernel: Linux 6.8.0-1068-raspi
+              Kernel: Linux <version>
         Architecture: arm64
 
 $ lsblk
@@ -95,7 +95,6 @@ mmcblk0    29.7G disk
   on the Pi.
 - On the laptop, the system partition is encrypted (`crypt` in `lsblk`).
   `/boot/efi` and `/boot` are separate partitions and not encrypted.
-- On the Pi, nothing is encrypted.
 
 ## Result
 

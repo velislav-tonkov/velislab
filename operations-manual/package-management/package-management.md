@@ -78,7 +78,7 @@ Found with the one-line documentation (man pages) and the system's own directori
 |---|---|---|---|
 | Which distribution, which family? | `/etc/os-release` (`ID`, `ID_LIKE`) · `man os-release` | `ID=ubuntu`, `ID_LIKE=debian` → Debian family → `apt` | `ID=fedora`, no `ID_LIKE`, `VARIANT="Sway Atomic"` → `rpm-ostree` |
 | Which package tools have a man page? | `man -k package` | `dpkg` ("package manager for Debian"), `apt-get`, `apt-mark` · `apt` itself is not listed: its description doesn't contain the word "package" | `rpm-ostree` |
-| Where does the package manager keep its configuration? | directories under `/etc` (`ls` sorts alphabetically) | `/etc/apt/`: `sources.list`, `sources.list.d/` (repositories: `ubuntu.sources`, `tailscale.list`) · `keyrings/`, `trusted.gpg.d/` (signing keys) · `/etc/dpkg/` | `/etc/yum.repos.d/` (repositories) · `/etc/rpm-ostreed.conf` (daemon; automatic updates off by default) |
+| Where does the package manager keep its configuration? | directories under `/etc` (`ls` sorts alphabetically) | `/etc/apt/`: `sources.list`, `sources.list.d/` (repositories: `ubuntu.sources` + one third-party list) · `keyrings/`, `trusted.gpg.d/` (signing keys) · `/etc/dpkg/` | `/etc/yum.repos.d/` (repositories) · `/etc/rpm-ostreed.conf` (daemon settings) |
 | Where does it keep its records? | `/var/log` | `dpkg.log`, `apt/` | no package log; `/var/log/README` → the journal (`journalctl`) · state: `rpm-ostree status` |
 
 ---
@@ -164,7 +164,7 @@ Find and install a package, run it, verify it, then remove it and verify the rem
 | 13 | `man -k package` | `dpkg` ("package manager for Debian", the low-level tool), `apt-get`, `apt-mark` · `apt` not listed: its description lacks the word "package" |
 | 14 | `ls /etc` | `apt`, `dpkg` (sorted alphabetically) |
 | 15 | `ls /etc/apt` | `sources.list`, `sources.list.d` (repositories) · `keyrings`, `trusted.gpg.d` (signing keys) |
-| 16 | `ls /etc/apt/sources.list.d` | `ubuntu.sources` (Ubuntu's own) · `tailscale.list` (third party) |
+| 16 | `ls /etc/apt/sources.list.d` | `ubuntu.sources` (Ubuntu's own) · one third-party list |
 
 Rows 13–16: which package manager and where its configuration is (section 3), checked on 2026-12-15.
 
@@ -183,28 +183,28 @@ Manual pages for this task: `man apt`, `man sudo`
 | 4 | `ls /etc/yum.repos.d` | repository files: Fedora's own + third party (Google Chrome, RPM Fusion, Copr: community builds) |
 | 5 | `cat /etc/yum.repos.d/google-chrome.repo` | `enabled=0`: present but switched off · `gpgcheck=1` + `gpgkey`: packages are checked against a signing key |
 | 6 | `cat /etc/rpm-ostreed.conf` | daemon settings, all defaults commented out; points to `rpm-ostreed.conf(5)` |
-| 7 | `man 5 rpm-ostreed.conf` | `AutomaticUpdatePolicy` default `none`: automatic updates disabled |
+| 7 | `man 5 rpm-ostreed.conf` | the daemon's options, e.g. `AutomaticUpdatePolicy` |
 | 8 | `ls /var/log` | no package log (no `dpkg.log` / `apt/` equivalent) |
 | 9 | `cat /var/log/README` | classic text logs replaced by the journal → `journalctl` |
 | 10 | `journalctl -u rpm-ostreed` | the daemon's history: first entries show an upgrade started by the user right after installation |
 | 11 | `cat /etc/os-release` | `ID=fedora`, no `ID_LIKE`, `VARIANT="Sway Atomic"` |
-| 12 | `rpm-ostree status` | baseline: 2 deployments with the same base image · layered: `pass stow tmux` / `pass stow` · base image signature valid |
+| 12 | `rpm-ostree status` | baseline: 2 deployments with the same base image · layered: 3 packages / 2 packages · base image signature valid |
 | 13 | `sudo rpm-ostree refresh-md` | enabled repositories: `fedora-cisco-openh264`, `updates`, `fedora`, `updates-archive` (Fedora's own only) |
 | 14 | `man rpm-ostree` → `/search` | `search` exists: searches the enabled repositories |
 | 15 | `rpm-ostree search hyfetch` | `hyfetch : Customizable Linux System Information Script` |
 | 16 | `command -v dnf` | no output: no `dnf` on the host → no "show" step before install |
-| 17 | `sudo rpm-ostree install hyfetch` | `hyfetch-2.1.0-1.fc44` added, `perl-libnet 3.15 → 3.17` upgraded (dependency) · `Changes queued for next boot` |
+| 17 | `sudo rpm-ostree install hyfetch` | `hyfetch-2.1.0-1.fc44` added, one base package upgraded (dependency) · `Changes queued for next boot` |
 | 18 | `rpm-ostree status` | 3 deployments: new staged (`Diff: 1 upgraded, 1 added`) · booted · old |
 | 19 | `hyfetch --version` | `bash: hyfetch: command not found`: not active before the reboot |
 | 20 | `systemctl reboot` | booted into the new deployment |
-| 21 | `rpm-ostree status` | booted: `hyfetch pass stow tmux` · previous: `pass stow tmux` · old `pass stow` deployment dropped at boot |
+| 21 | `rpm-ostree status` | booted: `hyfetch` + the 3 earlier packages · previous: the 3 earlier packages · the oldest deployment dropped at boot |
 | 22 | `rpm -q hyfetch` | `hyfetch-2.1.0-1.fc44.x86_64` |
 | 23 | `rpm -qi hyfetch` | Vendor `Fedora Project`, built on a Fedora build host · signature Key ID `dbfcf71c6d9f90a6` = the key that signs the base image |
 | 24 | `hyfetch` | first run: interactive setup (colors, logo) |
 | 25 | `hyfetch --version` | *(not recorded)* |
 | 26 | `sudo rpm-ostree uninstall hyfetch` | *(not recorded)* |
 | 27 | `systemctl reboot` | booted into the deployment without hyfetch |
-| 28 | `rpm-ostree status` | booted: `pass stow tmux` (baseline layering) · previous: `hyfetch pass stow tmux` (way back) |
+| 28 | `rpm-ostree status` | booted: the 3 earlier packages (as in the baseline) · previous: with `hyfetch` (way back) |
 | 29 | `hyfetch --version` | `bash: hyfetch: command not found` |
 | 30 | `rpm -q hyfetch` | `package hyfetch is not installed` |
 | 31 | `ls -a ~/.config` | no `hyfetch` entry |

@@ -28,7 +28,7 @@ Server · bash
 
 ```
 $ ssh <user>@<host>
-Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-1065-raspi aarch64)
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux <version> aarch64)
 
 $ cat /etc/os-release
 PRETTY_NAME="Ubuntu 24.04.4 LTS"
@@ -41,14 +41,12 @@ ID_LIKE=debian
 
 - My first installation of a Linux system, and my first login on a Linux
   server.
-- SSH uses password login for now; key-based login comes next.
 - The files created at the first boot show a date before the Pi arrived: the
   clock had no correct time until the first network time sync. More in a
   separate entry (coming).
 
 ## Open
 
-- [ ] SSH: key-based login, then password login off
 - [ ] Link to the entry on the Pi's clock, once it exists
 
 ## Sources
