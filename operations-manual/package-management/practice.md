@@ -17,12 +17,12 @@
 ---
 
 ## 1. Ideas
-Practice ideas collected while learning; each one becomes an exercise.
+Ideas for practice that come up while learning. Each idea becomes an exercise.
 
 ---
 
 ## 2. Exercises
-Each exercise: task · goal · how to verify.
+Each exercise has a task, a goal and a way to check the result.
 
 ### Test run with another package
 **Task:** follow sections 3–5 of the manual exactly as written, with a different small package, on both systems.
@@ -34,7 +34,7 @@ Each exercise: task · goal · how to verify.
 ---
 
 ## 3. Log
-Every practice run, documented: date · system · exercise · what happened · manual changed?
+Every practice run is documented with the date, the system, the exercise, what happened and whether the manual changed.
 
 | Date       | System             | Exercise                                              | What happened                  | Manual changed?            |
 | ---------- | ------------------ | ----------------------------------------------------- | ------------------------------ | -------------------------- |
